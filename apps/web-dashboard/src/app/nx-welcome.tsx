@@ -5,7 +5,7 @@
  Delete this file and get started with your project!
  * * * * * * * * * * * * * * * * * * * * * * * * * * * *
  */
-export function NxWelcome({ title }: { title: string }): JSX.Element {
+export function NxWelcome({ title }: { title: string }) {
   return (
     <>
       <style
