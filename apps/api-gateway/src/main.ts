@@ -77,10 +77,10 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Request ID middleware
-app.use((req, res, next) => {
+app.use((req, res, _next) => {
   req.requestId = crypto.randomUUID();
   res.setHeader('X-Request-ID', req.requestId);
-  next();
+  _next();
 });
 
 // ====================
@@ -111,7 +111,7 @@ app.get('/health/ready', (req, res) => {
 // ====================
 
 // Auth routes
-app.use('/api/auth', (req, res, next) => {
+app.use('/api/auth', (req, res, _next) => {
   // Proxy to auth service
   res.status(501).json({
     error: 'Auth service not implemented yet',
@@ -120,7 +120,7 @@ app.use('/api/auth', (req, res, next) => {
 });
 
 // Projects routes
-app.use('/api/projects', (req, res, next) => {
+app.use('/api/projects', (req, res, _next) => {
   // Proxy to orchestration service
   res.status(501).json({
     error: 'Projects service not implemented yet',
@@ -129,7 +129,7 @@ app.use('/api/projects', (req, res, next) => {
 });
 
 // PRD ingestion routes
-app.use('/api/prd', (req, res, next) => {
+app.use('/api/prd', (req, res, _next) => {
   // Proxy to PRD ingestion service
   res.status(501).json({
     error: 'PRD ingestion service not implemented yet',
@@ -138,7 +138,7 @@ app.use('/api/prd', (req, res, next) => {
 });
 
 // Progress monitoring routes
-app.use('/api/progress', (req, res, next) => {
+app.use('/api/progress', (req, res, _next) => {
   // Proxy to progress monitoring service
   res.status(501).json({
     error: 'Progress monitoring service not implemented yet',
@@ -147,7 +147,7 @@ app.use('/api/progress', (req, res, next) => {
 });
 
 // Chat interface routes
-app.use('/api/chat', (req, res, next) => {
+app.use('/api/chat', (req, res, _next) => {
   // Proxy to chat service
   res.status(501).json({
     error: 'Chat service not implemented yet',
@@ -156,7 +156,7 @@ app.use('/api/chat', (req, res, next) => {
 });
 
 // Development agent routes
-app.use('/api/development', (req, res, next) => {
+app.use('/api/development', (req, res, _next) => {
   // Proxy to development agent service
   res.status(501).json({
     error: 'Development agent service not implemented yet',
@@ -216,7 +216,7 @@ app.use('*', (req, res) => {
 });
 
 // Global error handler
-app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+app.use((err: Error, req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error('Global error handler:', err);
 
   const statusCode = err.status || 500;
