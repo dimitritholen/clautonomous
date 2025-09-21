@@ -70,7 +70,7 @@
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "prd-ingestion-service:build",
+        "buildTarget": "prd-ingestion-service:build:development",
         "runBuildTargetDependencies": false
       },
       "configurations": {

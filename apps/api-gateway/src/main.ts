@@ -5,6 +5,7 @@ import compression from 'compression';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
+import crypto from 'crypto';
 import { createServer } from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 
@@ -28,26 +29,30 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 // ====================
 
 // Helmet for security headers
-app.use(helmet({
-  crossOriginEmbedderPolicy: false,
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      scriptSrc: ["'self'"],
-      imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'", "ws:", "wss:"],
+app.use(
+  helmet({
+    crossOriginEmbedderPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        scriptSrc: ["'self'"],
+        imgSrc: ["'self'", 'data:', 'https:'],
+        connectSrc: ["'self'", 'ws:', 'wss:'],
+      },
     },
-  },
-}));
+  })
+);
 
 // CORS configuration
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:4200',
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
-}));
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:4200',
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  })
+);
 
 // Rate limiting
 const limiter = rateLimit({
@@ -168,7 +173,7 @@ app.use('/api/development', (req, res, _next) => {
 // WebSocket Handling
 // ====================
 
-io.on('connection', (socket) => {
+io.on('connection', socket => {
   console.log(`Client connected: ${socket.id}`);
 
   // Join project-specific rooms
@@ -184,13 +189,13 @@ io.on('connection', (socket) => {
   });
 
   // Handle chat messages
-  socket.on('chat_message', (data) => {
+  socket.on('chat_message', data => {
     // Broadcast to project room
     socket.to(`project_${data.projectId}`).emit('chat_message', data);
   });
 
   // Handle progress updates
-  socket.on('progress_update', (data) => {
+  socket.on('progress_update', data => {
     // Broadcast to project room
     socket.to(`project_${data.projectId}`).emit('progress_update', data);
   });
@@ -205,7 +210,7 @@ io.on('connection', (socket) => {
 // ====================
 
 // 404 handler
-app.use('*', (req, res) => {
+app.use((req, res) => {
   res.status(404).json({
     error: 'Route not found',
     path: req.originalUrl,
@@ -216,19 +221,27 @@ app.use('*', (req, res) => {
 });
 
 // Global error handler
-app.use((err: Error, req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  console.error('Global error handler:', err);
+app.use(
+  (
+    err: Error,
+    req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction
+  ) => {
+    console.error('Global error handler:', err);
 
-  const statusCode = err.status || 500;
-  const message = NODE_ENV === 'production' ? 'Internal server error' : err.message;
+    const statusCode = err.status || 500;
+    const message =
+      NODE_ENV === 'production' ? 'Internal server error' : err.message;
 
-  res.status(statusCode).json({
-    error: message,
-    requestId: req.requestId,
-    timestamp: new Date().toISOString(),
-    ...(NODE_ENV !== 'production' && { stack: err.stack }),
-  });
-});
+    res.status(statusCode).json({
+      error: message,
+      requestId: req.requestId,
+      timestamp: new Date().toISOString(),
+      ...(NODE_ENV !== 'production' && { stack: err.stack }),
+    });
+  }
+);
 
 // ====================
 // Server Startup
