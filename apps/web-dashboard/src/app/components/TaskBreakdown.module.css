@@ -1,0 +1,157 @@
+.breakdown {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.header {
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0;
+}
+
+.totalBadge {
+  padding: 0.25rem 0.75rem;
+  background: #edf2f7;
+  color: #4a5568;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.chart {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.donutChart {
+  position: relative;
+  display: inline-block;
+}
+
+.donutSvg {
+  transform: rotate(-90deg);
+}
+
+.chartCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.completionRate {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  line-height: 1;
+}
+
+.completionLabel {
+  font-size: 0.75rem;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.25rem;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.legendItem {
+  position: relative;
+}
+
+.legendItemHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.legendIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-right: 0.75rem;
+}
+
+.legendLabel {
+  flex: 1;
+  font-size: 0.875rem;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.legendValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.legendBar {
+  height: 0.25rem;
+  background: #f1f5f9;
+  border-radius: 0.125rem;
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+
+.legendBarFill {
+  height: 100%;
+  border-radius: 0.125rem;
+  transition: width 0.3s ease;
+}
+
+.legendPercentage {
+  font-size: 0.75rem;
+  color: #718096;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 1rem;
+  }
+
+  .chart {
+    margin-bottom: 1.5rem;
+  }
+
+  .donutSvg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .completionRate {
+    font-size: 1.25rem;
+  }
+
+  .legend {
+    gap: 0.75rem;
+  }
+}
