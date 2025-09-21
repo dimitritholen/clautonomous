@@ -1,8 +1,9 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import styles from './Navigation.module.css';
 
 export function Navigation() {
   const { projectId } = useParams();
+  const location = useLocation();
 
   return (
     <nav className={styles.nav}>
@@ -17,9 +18,15 @@ export function Navigation() {
         <div className={styles.navLinks}>
           <Link
             to="/"
-            className={`${styles.navLink} ${!projectId ? styles.active : ''}`}
+            className={`${styles.navLink} ${location.pathname === '/' || location.pathname.startsWith('/projects/') ? styles.active : ''}`}
           >
             Dashboard
+          </Link>
+          <Link
+            to="/chat"
+            className={`${styles.navLink} ${location.pathname.startsWith('/chat') ? styles.active : ''}`}
+          >
+            Chat
           </Link>
           {projectId && (
             <span className={styles.projectIndicator}>
