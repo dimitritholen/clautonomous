@@ -1,6 +1,8 @@
+> **Archived.** Built in September 2025, over two days, as an attempt at a platform that turns a product requirements document into an application with specialised Claude Code agents. It was an early prototype and is no longer developed. Claude Code has since gained its own plugins, Skills and task management.
+
 # Ultrathink - Autonomous AI Software Development Platform
 
-Ultrathink is an autonomous AI software development platform that converts Product Requirements Documents (PRDs) into working applications with minimal human intervention, using specialized AI agents for different development functions.
+Ultrathink was meant to become a platform that converts Product Requirements Documents (PRDs) into working applications, using specialized AI agents for different development functions. It is an unfinished prototype: the API gateway answers "not implemented" for every service route, and there is no development agent.
 
 ## 🚀 Quick Start
 
@@ -14,8 +16,8 @@ Ultrathink is an autonomous AI software development platform that converts Produ
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-org/ultrathink.git
-   cd ultrathink
+   git clone https://github.com/dimitritholen/clautonomous.git
+   cd clautonomous
    ```
 
 2. **Install dependencies**
@@ -62,13 +64,12 @@ Ultrathink is an autonomous AI software development platform that converts Produ
 
 ### Microservices Overview
 
-- **API Gateway** - Central entry point with authentication, rate limiting, and routing
+- **API Gateway** - Central entry point with rate limiting; its service routes, including authentication, are placeholders
 - **Web Dashboard** - React frontend for user interaction
 - **PRD Ingestion Service** - Processes and analyzes requirement documents
 - **Orchestration Service** - Manages project workflow and task distribution
-- **Development Agent** - AI-powered code generation and development
-- **Progress Monitoring Service** - Real-time project progress tracking
-- **Chat Service** - Interactive communication interface
+
+Planned but never built: a development agent, a progress monitoring service and a chat service.
 
 ### Technology Stack
 
@@ -77,7 +78,7 @@ Ultrathink is an autonomous AI software development platform that converts Produ
 - **Databases**: PostgreSQL 16, Redis 7, pgvector (Vector DB)
 - **Container Orchestration**: Docker, Kubernetes
 - **Monitoring**: Prometheus, Grafana
-- **Message Queue**: Redis (with future Kafka support)
+- **Message Queue**: Redis
 - **CI/CD**: GitHub Actions
 
 ## 📦 Project Structure
@@ -88,18 +89,9 @@ ultrathink/
 │   ├── web-dashboard/            # React frontend
 │   ├── api-gateway/              # API Gateway service
 │   ├── prd-ingestion-service/    # PRD processing service
-│   ├── orchestration-service/    # Project orchestration
-│   ├── development-agent/        # AI development agent
-│   ├── progress-monitoring-service/ # Progress tracking
-│   └── chat-service/             # Chat interface
+│   └── orchestration-service/    # Project orchestration
 ├── libs/                         # Shared libraries
-│   ├── shared-types/             # TypeScript types
-│   ├── shared-utils/             # Common utilities
-│   ├── database-client/          # Database abstractions
-│   ├── event-bus/                # Event-driven messaging
-│   ├── auth-client/              # Authentication
-│   ├── logging/                  # Structured logging
-│   └── monitoring/               # Metrics and monitoring
+│   └── shared-types/             # TypeScript types
 ├── tools/                        # Development tools
 │   ├── docker/                   # Docker configurations
 │   ├── kubernetes/               # K8s manifests
@@ -186,7 +178,7 @@ ENABLE_DEVELOPMENT_AGENT=false
 
 ### Feature Flags
 
-The platform uses feature flags to enable/disable functionality:
+These feature flags were planned; the code does not read them:
 
 - `ENABLE_CHAT_INTERFACE` - Chat communication interface
 - `ENABLE_PROGRESS_MONITORING` - Real-time progress tracking
@@ -243,16 +235,12 @@ kubectl logs -f deployment/api-gateway -n ultrathink
 ### Health Checks
 
 - **API Gateway**: http://localhost:3000/health
-- **Services**: Each service exposes `/health` and `/health/ready` endpoints
+- **Services**: The PRD ingestion and orchestration services also expose `/health` and `/health/ready` endpoints
 
 ### Metrics
 
 - **Prometheus**: http://localhost:9090
 - **Grafana**: http://localhost:3001 (admin/admin)
-
-### Logging
-
-Structured JSON logging with correlation IDs for request tracing.
 
 ## 🧪 Testing
 
@@ -265,14 +253,11 @@ npx nx test api-gateway
 
 # Run with coverage
 npm run test -- --coverage
-
-# Run e2e tests (when implemented)
-npm run e2e
 ```
 
 ## 📈 Roadmap
 
-### Phase 1: MVP Foundation (Current)
+### Phase 1: MVP Foundation
 - ✅ Basic project structure and CI/CD
 - ✅ API Gateway with security
 - ✅ Database schema and Docker setup
@@ -316,15 +301,14 @@ npm run e2e
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ## 🙏 Acknowledgments
 
-- Built with modern September 2025 best practices
 - Nx for monorepo management
 - Express.js and React ecosystems
 - PostgreSQL and Redis communities
 
 ---
 
-**Note**: This is an early-stage platform. Features marked with 🚧 are in development, 🔄 are planned for next phase, and ⏳ are future enhancements.
+**Note**: This is the roadmap as it stood when development stopped in September 2025. Items marked 🚧 were unfinished; items marked 🔄 or ⏳ were never completed.
